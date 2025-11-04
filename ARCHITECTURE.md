@@ -111,7 +111,6 @@ graph TD
     C --> D[Track Player]
     D --> E[Native Audio]
     C --> F[UI Update]
-    D --> G[Background Service]
 ```
 
 ### 7. Code Organization

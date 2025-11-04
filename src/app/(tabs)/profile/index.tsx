@@ -10,7 +10,7 @@ import {
 } from "src/stores/userStore";
 import { THEME } from "src/constants/theme";
 import { MaterialIcons } from "@expo/vector-icons";
-import ScreenContainer from "src/components/Container";
+import ScreenContainer from "src/components/ScreenContainer";
 import { coinsImageUri, successImageUri } from "src/constants/images";
 import TrackProgress from "src/components/TrackProgress";
 import { useTranslation } from "react-i18next";

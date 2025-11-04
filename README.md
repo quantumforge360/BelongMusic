@@ -83,7 +83,7 @@ npm run android
 The project uses TypeScript and follows a component-based architecture:
 
 ```
-ComponentName/
+components/
 ├── index.tsx      # Component implementation
 ├── styles.ts     # Component styles
 └── types.ts     # TypeScript types
@@ -102,13 +102,6 @@ ComponentName/
 - Uses i18next for string management
 - Includes fallback language support
 
-### Testing
-
-```bash
-# Run tests
-npm test
-```
-
 ## 🧩 Architecture Overview
 
 - State Management: Zustand stores for music, queue, and user state.
@@ -116,11 +109,3 @@ npm test
 - Navigation: Expo Router for tabs and modals.
 - Component Structure: Atomic design principles (atoms, molecules, organisms).
 - Animations: react-native-reanimated for smooth UI transitions.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request

@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { useMusicStore, selectChallenges } from "src/stores/musicStore";
-import ScreenContainer from "src/components/Container";
+import ScreenContainer from "src/components/ScreenContainer";
 import ChallengesList from "src/components/ChallengesList";
 import { Queue } from "src/constants/enums";
 import { useTranslation } from "react-i18next";

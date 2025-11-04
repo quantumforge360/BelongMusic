@@ -1,7 +1,7 @@
 // Home screen - Challenge list (Expo Router)
 import React from "react";
 import ChallengesList from "src/components/ChallengesList";
-import ScreenContainer from "src/components/Container";
+import ScreenContainer from "src/components/ScreenContainer";
 import { selectChallenges, useMusicStore } from "src/stores/musicStore";
 import { useNavigationSearch } from "src/hooks/useNavigationSearch";
 import { useTranslation } from "react-i18next";
