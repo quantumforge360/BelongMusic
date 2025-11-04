@@ -40,9 +40,9 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
   return (
     <TouchableOpacity onPress={() => onPlay(challenge)}>
       <View style={styles.header}>
-        <View style={{ justifyContent: "center", alignItems: "center" }}>
+        <View style={defaultStyles.centered}>
           <Image
-            source={{ uri: challenge.thumbnail ?? unknownTrackImageUri }}
+            source={challenge.thumbnail ?? unknownTrackImageUri}
             style={styles.trackImage}
             resizeMode="cover"
           />
@@ -76,7 +76,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
               />
             )}
           </View>
-          <Text style={defaultStyles.artistText}>Ft. {challenge.artist}</Text>
+          <Text style={defaultStyles.artistText}>{challenge.artist}</Text>
         </View>
 
         <Text style={styles.infoValue}>

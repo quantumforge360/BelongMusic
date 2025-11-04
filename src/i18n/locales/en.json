@@ -15,10 +15,13 @@
     "no_track_title": "No track selected",
     "no_track_subtitle": "Go back and select a challenge to start playing music",
     "challenge_completed_modal_title": "Congratulations",
+    "challenge_completed_modal_subtitle": "You've earned +{{pointsEarned}} points!"
+  },
+  "profile": {
+    "title": "Your Progress",
     "stats_label_1": "Earned Points",
     "stats_label_2": "Completed",
     "stats_label_3": "Success Rate",
-    "challenge_completed_modal_subtitle": "You've earned +{{pointsEarned}} points!",
     "completed_challenges_title": "Completed Challenges",
     "achievement_title": "Achievements",
     "achievement_first_100": "First 100 Points!",
@@ -26,8 +29,5 @@
     "achievement_completion_rate": "Perfect Score!",
     "no_achievements_subtitle": "Complete challenges to unlock achievements!",
     "no_completed_challenges_subtitle": "No challenges completed. Time to earn some points!"
-  },
-  "profile": {
-    "title": "Your Progress"
   }
 }

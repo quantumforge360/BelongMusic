@@ -1,5 +1,5 @@
 // Register the playback service for react-native-track-player
-import { AppRegistry, LogBox } from "react-native";
+import { AppRegistry } from "react-native";
 import TrackPlayer from "react-native-track-player";
 
 // Import your main app component
@@ -12,7 +12,3 @@ AppRegistry.registerComponent("main", () => App);
 TrackPlayer.registerPlaybackService(() =>
   require("./src/services/playbackService")
 );
-
-if (__DEV__) {
-  LogBox.ignoreAllLogs(true);
-}

@@ -3,19 +3,12 @@ import React from "react";
 import ChallengesList from "src/components/ChallengesList";
 import ScreenContainer from "src/components/ScreenContainer";
 import { selectChallenges, useMusicStore } from "src/stores/musicStore";
-import { useNavigationSearch } from "src/hooks/useNavigationSearch";
 import { useTranslation } from "react-i18next";
 import { Queue } from "src/constants/enums";
 import { defaultStyles } from "src/styles";
 
 const Challenges: React.FC = () => {
   const challenges = useMusicStore(selectChallenges);
-
-  const search = useNavigationSearch({
-    searchBarOptions: {
-      placeholder: "Find songs",
-    },
-  });
 
   const { t } = useTranslation();
 

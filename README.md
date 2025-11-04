@@ -1,4 +1,4 @@
-# MusicRewards App
+# Belong Music App
 
 A React Native mobile application that gamifies music listening by offering rewards and points for completing music challenges.
 
@@ -48,33 +48,40 @@ src/
 └── types/             # TypeScript definitions
 ```
 
-## 🚀 Getting Started
+## 🚀 Setup Instructions
 
-1. Install dependencies:
+1. Clone the repository:
 
-```bash
-# Install npm packages
-npm install
+   ```bash
+   git clone https://github.com/quantumforge360/MusicRewards.git
+   cd MusicRewards
+   ```
 
-# Install iOS pods
-cd ios && pod install && cd ..
-```
+2. Install dependencies:
 
-2. Start the development server:
+   ```bash
+   # Install npm packages
+   npm install
 
-```bash
-npm start
-```
+   # Install iOS dependencies
+   cd ios && pod install && cd ..
+   ```
 
-3. Run on your preferred platform:
+3. Start the development server:
 
-```bash
-# iOS
-npm run ios
+   ```bash
+   npx expo start
+   ```
 
-# Android
-npm run android
-```
+4. Run on simulator or device:
+
+   - For iOS:
+     - Press `i` to open in iOS simulator
+     - Or scan the QR code with your iPhone camera
+
+5. Development Notes:
+   - Ensure you have Xcode installed for iOS development
+   - The Expo Go app is required for running on physical devices
 
 ## 📱 Development
 
@@ -109,3 +116,7 @@ components/
 - Navigation: Expo Router for tabs and modals.
 - Component Structure: Atomic design principles (atoms, molecules, organisms).
 - Animations: react-native-reanimated for smooth UI transitions.
+
+## 📹 Demo Video
+
+🎥 Watch the demo here: [Demo Video on Google Drive]

@@ -72,7 +72,7 @@ const FloatingPlayer = () => {
 
         <View style={[styles.trackImage, styles.trackImageShadow]}>
           <Image
-            source={{ uri: currentTrack.thumbnail ?? unknownTrackImageUri }}
+            source={currentTrack.thumbnail ?? unknownTrackImageUri}
             style={styles.trackImage}
             resizeMode="cover"
           />
