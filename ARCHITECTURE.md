@@ -1,8 +1,8 @@
-# Music Rewards App Architecture
+# Belong Music App Architecture
 
 ## Overview
 
-The Music Rewards app is built using React Native and follows a component-based architecture with hooks-based state management. The application is designed to provide a seamless music listening experience while incorporating gamification elements through challenges and rewards.
+The Belong Music app is built using React Native and follows a component-based architecture with hooks-based state management. The application is designed to provide a seamless music listening experience while incorporating gamification elements through challenges and rewards.
 
 ## Core Architecture Decisions
 

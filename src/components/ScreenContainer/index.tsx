@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ScreenContainerProps } from "./types";
 import { styles } from "./styles";
 import { LinearGradient } from "expo-linear-gradient";
-import { screenHeight, THEME } from "src/constants/theme";
+import { THEME } from "src/constants/theme";
 
 /**
  * A container component that provides consistent layout and styling for screens
@@ -46,25 +46,28 @@ const ScreenContainer: React.FC<ScreenContainerProps> = ({
   const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView
-      style={[styles.mainStyle]}
-      contentContainerStyle={[
-        defaultStyles.container,
-        {
-          marginTop: insets.top,
-        },
-        style,
-      ]}
-    >
+    <>
       <LinearGradient
         colors={THEME.colors.screenGradient as [string, string]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ ...StyleSheet.absoluteFillObject }}
       />
-      <Header title={title} subtitle={subtitle} />
-      {children}
-    </ScrollView>
+      <ScrollView
+        style={[styles.mainStyle]}
+        contentContainerStyle={[
+          defaultStyles.container,
+          title && defaultStyles.flex1,
+          {
+            marginTop: insets.top,
+          },
+          style,
+        ]}
+      >
+        <Header title={title} subtitle={subtitle} />
+        {children}
+      </ScrollView>
+    </>
   );
 };
 

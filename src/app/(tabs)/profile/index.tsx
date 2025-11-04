@@ -1,6 +1,13 @@
 // Profile screen - User progress and stats
 import React from "react";
-import { View, Text, Image, FlatList, ListRenderItemInfo } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  FlatList,
+  ListRenderItemInfo,
+  StyleSheet,
+} from "react-native";
 import { GlassCard } from "src/components/ui/glassCard";
 import { useMusicStore, selectChallenges } from "src/stores/musicStore";
 import {
@@ -15,7 +22,6 @@ import { coinsImageUri, successImageUri } from "src/constants/images";
 import TrackProgress from "src/components/TrackProgress";
 import { useTranslation } from "react-i18next";
 import { MusicChallenge } from "src/types";
-import { styles } from "./styles";
 import { defaultStyles } from "src/styles";
 
 export default function ProfileScreen() {
@@ -37,7 +43,7 @@ export default function ProfileScreen() {
         <View style={styles.challengeItem}>
           <View style={styles.challengeHeader}>
             <Image
-              source={{ uri: item.thumbnail }}
+              source={item.thumbnail}
               style={styles.challengeThumbnailImage}
             />
 
@@ -61,7 +67,7 @@ export default function ProfileScreen() {
   const renderEmptyChallenges = () => {
     return (
       <Text style={styles.noAchievements}>
-        {t("player.no_completed_challenges_subtitle")}
+        {t("profile.no_completed_challenges_subtitle")}
       </Text>
     );
   };
@@ -76,9 +82,9 @@ export default function ProfileScreen() {
       <View style={styles.statsCard}>
         <View style={styles.statsGrid}>
           <View style={styles.statItem}>
-            <Image source={{ uri: coinsImageUri }} style={styles.stateImage} />
+            <Image source={coinsImageUri} style={styles.stateImage} />
             <Text style={styles.statValue}>{totalPoints}</Text>
-            <Text style={styles.statLabel}>{t("player.stats_label_1")}</Text>
+            <Text style={styles.statLabel}>{t("profile.stats_label_1")}</Text>
           </View>
           <View style={styles.statItem}>
             <MaterialIcons
@@ -88,29 +94,31 @@ export default function ProfileScreen() {
               style={styles.stateImage}
             />
             <Text style={styles.statValue}>{completedChallenges.length}</Text>
-            <Text style={styles.statLabel}>{t("player.stats_label_2")}</Text>
+            <Text style={styles.statLabel}>{t("profile.stats_label_2")}</Text>
           </View>
           <View style={styles.statItem}>
             <Image
-              source={{ uri: successImageUri }}
+              source={successImageUri}
               style={[styles.stateImage, styles.successImage]}
               resizeMode="cover"
             />
             <Text style={styles.statValue}>{Math.round(completionRate)}%</Text>
-            <Text style={styles.statLabel}>{t("player.stats_label_3")}</Text>
+            <Text style={styles.statLabel}>{t("profile.stats_label_3")}</Text>
           </View>
         </View>
       </View>
 
       {/* Achievements */}
       <GlassCard>
-        <Text style={styles.sectionTitle}>{t("player.achievement_title")}</Text>
+        <Text style={styles.sectionTitle}>
+          {t("profile.achievement_title")}
+        </Text>
 
         {totalPoints >= 100 && (
           <View style={styles.achievement}>
             <Text style={styles.achievementIcon}>🏆</Text>
             <Text style={styles.achievementText}>
-              {t("player.achievement_first_100")}
+              {t("profile.achievement_first_100")}
             </Text>
           </View>
         )}
@@ -119,7 +127,7 @@ export default function ProfileScreen() {
           <View style={styles.achievement}>
             <Text style={styles.achievementIcon}>🎵</Text>
             <Text style={styles.achievementText}>
-              {t("player.achievement_completed_challenges")}
+              {t("profile.achievement_completed_challenges")}
             </Text>
           </View>
         )}
@@ -128,14 +136,14 @@ export default function ProfileScreen() {
           <View style={styles.achievement}>
             <Text style={styles.achievementIcon}>🌟</Text>
             <Text style={styles.achievementText}>
-              {t("player.achievement_completion_rate")}
+              {t("profile.achievement_completion_rate")}
             </Text>
           </View>
         )}
 
         {totalPoints === 0 && completedChallenges.length === 0 && (
           <Text style={styles.noAchievements}>
-            {t("player.no_achievements_subtitle")}
+            {t("profile.no_achievements_subtitle")}
           </Text>
         )}
       </GlassCard>
@@ -143,7 +151,7 @@ export default function ProfileScreen() {
       {/* Challenge Progress */}
       <GlassCard>
         <Text style={styles.sectionTitle}>
-          {t("player.completed_challenges_title")}
+          {t("profile.completed_challenges_title")}
         </Text>
 
         <FlatList
@@ -156,3 +164,96 @@ export default function ProfileScreen() {
     </ScreenContainer>
   );
 }
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 0,
+    paddingBottom: THEME.spacing.xxxl * 2,
+    gap: THEME.spacing.lg,
+  },
+  statsCard: {
+    marginBottom: THEME.spacing.md,
+  },
+  statsGrid: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+  },
+  statItem: {
+    alignItems: "center",
+  },
+  stateImage: {
+    height: THEME.fonts.sizes.xl,
+    width: THEME.fonts.sizes.xl,
+    marginBottom: THEME.spacing.md,
+  },
+  successImage: {
+    height: THEME.fonts.sizes.xl,
+    width: THEME.fonts.sizes.xxl,
+  },
+  statValue: {
+    fontSize: THEME.fonts.sizes.xl,
+    fontWeight: "bold",
+    color: THEME.colors.text.primary,
+    textAlign: "center",
+    marginBottom: THEME.spacing.xs,
+  },
+  statLabel: {
+    width: "100%",
+    fontSize: THEME.fonts.sizes.sm,
+    fontWeight: "500",
+    color: THEME.colors.text.secondary,
+    flex: 1,
+  },
+  sectionTitle: {
+    fontSize: THEME.fonts.sizes.lg,
+    fontWeight: "bold",
+    color: THEME.colors.text.primary,
+    marginBottom: THEME.spacing.md,
+  },
+  challengeItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: THEME.spacing.sm,
+  },
+  challengeThumbnailImage: {
+    height: THEME.imageSizes.md,
+    width: THEME.imageSizes.md,
+    borderRadius: THEME.imageSizes.md / 2,
+  },
+  challengeHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: THEME.spacing.xs,
+    gap: THEME.spacing.sm,
+    flex: 1,
+  },
+  challengeTitle: {
+    fontSize: THEME.fonts.sizes.sm,
+    fontWeight: "500",
+    color: THEME.colors.text.primary,
+  },
+  progressText: {
+    fontSize: THEME.fonts.sizes.sm,
+    color: THEME.colors.text.secondary,
+    textAlign: "right",
+  },
+  achievement: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: THEME.spacing.sm,
+  },
+  achievementIcon: {
+    fontSize: THEME.fonts.sizes.xl,
+    marginRight: THEME.spacing.md,
+  },
+  achievementText: {
+    fontSize: THEME.fonts.sizes.md,
+    color: THEME.colors.text.primary,
+  },
+  noAchievements: {
+    fontSize: THEME.fonts.sizes.sm,
+    color: THEME.colors.text.tertiary,
+    textAlign: "center",
+    fontStyle: "italic",
+  },
+});

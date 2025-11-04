@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Belong",
-    "slug": "belong",
+    "slug": "musicrewards-test-app",
     "version": "1.0.0",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
@@ -27,11 +27,15 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": {
-      "expo-localization": {
-        "supportedLocales": ["en"]
-      }
-    },
+
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en"]
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true,
       "tsconfigPaths": true

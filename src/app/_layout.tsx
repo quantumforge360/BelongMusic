@@ -9,6 +9,11 @@ import { THEME } from "src/constants/theme";
 import ChallengeCompletionModal from "src/components/ChallengeCompletionModal";
 import "../i18n/i18n";
 import { StackGroup } from "src/constants/router";
+import { LogBox } from "react-native";
+
+if (__DEV__) {
+  LogBox.ignoreAllLogs(true);
+}
 
 SplashScreen.preventAutoHideAsync();
 
@@ -35,7 +40,7 @@ export default function RootLayout() {
           }}
         />
       </Stack>
-      <StatusBar style="auto" backgroundColor={THEME.colors.background} />
+      <StatusBar style="light" backgroundColor={THEME.colors.background} />
 
       <ChallengeCompletionModal />
     </SafeAreaProvider>

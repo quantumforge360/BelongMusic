@@ -1,5 +1,6 @@
 // TypeScript type definitions for MusicRewards app
 
+import { ImageSourcePropType } from "react-native";
 import { ChallengeDifficulty } from "src/constants/enums";
 
 export type ChallengeDifficultyType = ChallengeDifficulty;
@@ -10,7 +11,7 @@ export interface MusicChallenge {
   artist: string;
   duration: number; // in seconds
   points: number;
-  thumbnail: string;
+  thumbnail: ImageSourcePropType;
   audioUrl: string;
   imageUrl?: string;
   description: string;

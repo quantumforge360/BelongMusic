@@ -106,7 +106,7 @@ const PlayerModal: React.FC = () => {
     <>
       <View style={[styles.container]}>
         <ImageBackground
-          source={{ uri: currentTrack.thumbnail }}
+          source={currentTrack.thumbnail}
           style={{
             height: screenHeight,
             width: screenWidth,
@@ -172,10 +172,7 @@ const PlayerModal: React.FC = () => {
                       <Text style={styles.challengeProgress}>
                         +{currentTrack.points}
                       </Text>
-                      <Image
-                        source={{ uri: coinsImageUri }}
-                        style={styles.coinsImage}
-                      />
+                      <Image source={coinsImageUri} style={styles.coinsImage} />
                     </View>
                   ) : null}
                 </View>

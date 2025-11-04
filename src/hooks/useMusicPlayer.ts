@@ -22,7 +22,6 @@
  * - error: string | null
  * - showCompletionAnimation: boolean
  * - setShowCompletionAnimation: React.Dispatch<React.SetStateAction<boolean>>
- * - pointsEarned: number
  * - setPointsEarned: React.Dispatch<React.SetStateAction<number>>
  *
  * Side effects:
@@ -41,7 +40,7 @@ import TrackPlayer, {
   Event,
   useTrackPlayerEvents,
   State,
-  useIsPlaying,
+  useActiveTrack,
 } from "react-native-track-player";
 import {
   useMusicStore,
@@ -57,8 +56,8 @@ import { toPlayerTrack } from "src/helpers/music";
 export const useMusicPlayer = (): UseMusicPlayerReturn => {
   // TrackPlayer hooks
   const { state: playbackState } = usePlaybackState();
-  const progress = useProgress();
-  const playing = useIsPlaying();
+  const progress = useProgress(1000);
+  const activeTrack = useActiveTrack();
 
   // Local state
   const [loading, setLoading] = useState(false);
@@ -78,7 +77,6 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
   const setShowCompletionAnimation = useMusicStore(
     (state) => state.setShowCompletionAnimation
   );
-  const pointsEarned = useMusicStore((state) => state.pointsEarned);
   const setPointsEarned = useMusicStore((state) => state.setPointsEarned);
   const markChallengeComplete = useMusicStore(
     (state) => state.markChallengeComplete
@@ -105,20 +103,29 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
    * 3. Handling challenge completion and rewards
    * 4. Triggering completion animation
    *
-   * Note: We use 95% as completion threshold to account for potential
-   * timing issues or track metadata inaccuracies
    */
   useEffect(() => {
     if (currentTrack && progress.position > 0) {
       // Update the current playback position in the store
       setCurrentPosition(progress.position);
 
-      // Calculate what percentage of the track has been played
+      // Calculate the percentage of the track played
       const progressPercentage = (progress.position / progress.duration) * 100;
 
-      // Track is considered complete at 95% to be user-friendly
-      if (progressPercentage >= 95) {
-        // Only award points and mark complete if not already done
+      /**
+       * Track Completion Logic
+       *
+       * - When progressPercentage reaches 100(after rounding up), consider a track complete,
+       *   making it user-friendly and tolerant to metadata inaccuracies.
+       * - When the current track reaches completion and matches the active track:
+       *   1. If not already marked complete, update progress, mark challenge complete, and award points.
+       *   2. If the completion animation hasn't been shown, trigger it, display points earned, and auto-advance to the next track.
+       */
+      if (
+        Math.round(progressPercentage) === 100 &&
+        currentTrack.id === activeTrack?.id
+      ) {
+        // Award points and mark challenge complete only once
         if (!currentTrack.completed) {
           // Update progress in store
           updateProgress(currentTrack.id, progressPercentage);
@@ -131,20 +138,16 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
           addPoints(currentTrack.points);
         }
 
-        // Show completion animation and auto-advance at 100%
-        if (
-          Math.round(progressPercentage) === 100 &&
-          !showCompletionAnimation
-        ) {
+        // Show completion animation and auto-advance to next track
+        if (!showCompletionAnimation) {
           setPointsEarned(currentTrack.points);
           setShowCompletionAnimation(true);
-          playNext(); // Auto-advance to next track
+          playNext();
         }
       }
     }
   }, [
-    progress.position,
-    progress.duration,
+    progress,
     currentTrack,
     setCurrentPosition,
     updateProgress,
@@ -239,8 +242,6 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
             setActiveQueueId(queueId);
             setQueueLength(trackList.length);
           } else {
-            const queue = await TrackPlayer.getQueue();
-
             if (queueOffset.current === challengeIndex && isPlaying) {
               // Start playback
               await TrackPlayer.play();
@@ -251,7 +252,7 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
                   : challengeIndex - queueOffset.current;
 
               try {
-                await TrackPlayer.skip(nextTrackIndex);
+                await TrackPlayer.skip(nextTrackIndex, 0);
 
                 // Start playback
                 await TrackPlayer.play();
@@ -339,7 +340,7 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
             if (challenge) setCurrentTrack(challenge);
 
             // Tell track player to skip to new position
-            await TrackPlayer.skip(newIndex);
+            await TrackPlayer.skip(newIndex, 0);
           }
         }
       } catch (err) {

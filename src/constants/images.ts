@@ -9,9 +9,9 @@ const splashImage = require("assets/images/splash.png");
 
 export const unknownTrackImageUri =
   Image.resolveAssetSource(unknownTrackImage).uri;
-export const challenge1ImageUri = Image.resolveAssetSource(challenge1Image).uri;
-export const challenge2ImageUri = Image.resolveAssetSource(challenge2Image).uri;
-export const challenge3ImageUri = Image.resolveAssetSource(challenge3Image).uri;
-export const coinsImageUri = Image.resolveAssetSource(coinsImage).uri;
-export const splashImageUri = Image.resolveAssetSource(splashImage).uri;
-export const successImageUri = Image.resolveAssetSource(successImage).uri;
+export const challenge1ImageUri = challenge1Image;
+export const challenge2ImageUri = challenge2Image;
+export const challenge3ImageUri = challenge3Image;
+export const coinsImageUri = coinsImage;
+export const splashImageUri = splashImage;
+export const successImageUri = successImage;

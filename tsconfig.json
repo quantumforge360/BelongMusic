@@ -5,7 +5,6 @@
       "src/*": ["src/*"],
       "assets/*": ["assets/*"]
     },
-    "typeRoots": ["./src/types", "./node_modules/@types"],
     "strict": true,
     "noImplicitAny": true,
     "strictFunctionTypes": true
@@ -16,10 +15,7 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "assets/**/*",
-    "src",
-    "types",
-    "assets"
+    "assets/**/*"
   ],
   "exclude": ["node_modules"]
 }
