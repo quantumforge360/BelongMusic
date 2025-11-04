@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "src/*": ["src/*"],
+      "assets/*": ["assets/*"]
+    },
+    "typeRoots": ["./src/types", "./node_modules/@types"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictFunctionTypes": true
+  },
+  "extends": "expo/tsconfig.base",
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "assets/**/*",
+    "src",
+    "types",
+    "assets"
+  ],
+  "exclude": ["node_modules"]
+}

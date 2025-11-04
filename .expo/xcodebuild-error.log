@@ -1,0 +1,3 @@
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:6E75850E-90AC-43C3-A50B-CC169156A2E7, OS:17.5, name:iPhone 15 }
+{ platform:iOS Simulator, arch:x86_64, id:6E75850E-90AC-43C3-A50B-CC169156A2E7, OS:17.5, name:iPhone 15 }
