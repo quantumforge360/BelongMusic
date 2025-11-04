@@ -53,9 +53,6 @@ const ChallengeCompletionModal = () => {
 
   // Handle animation lifecycle
   useEffect(() => {
-    // Start playing animation when modal mounts
-    lottieRef.current?.play();
-
     // Auto-pause animation after 3 seconds for better UX
     // This prevents the animation from being too distracting
     const timer = setTimeout(() => {
@@ -102,6 +99,7 @@ const ChallengeCompletionModal = () => {
         <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
           <LottieView
             ref={lottieRef}
+            autoPlay
             loop={true}
             style={StyleSheet.absoluteFillObject}
             source={require("assets/jsons/congrats.json")}

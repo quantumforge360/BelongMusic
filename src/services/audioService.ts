@@ -13,7 +13,7 @@ export const setupTrackPlayer = async (): Promise<void> => {
       maxCacheSize: 1024 * 10, // 10MB
     });
 
-    await TrackPlayer.setVolume(1);
+    await TrackPlayer.setVolume(0.5);
 
     // Configure capabilities
     await TrackPlayer.updateOptions({
