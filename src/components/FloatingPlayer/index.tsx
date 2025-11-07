@@ -11,7 +11,7 @@ import { styles } from "./styles";
 import { useMusicPlayer } from "src/hooks/useMusicPlayer";
 import { selectCurrentTrack, useMusicStore } from "src/stores/musicStore";
 import { router } from "expo-router";
-import { unknownTrackImageUri } from "src/constants/images";
+import { unknownTrackImageUrl } from "src/constants/images";
 import { BlurView } from "expo-blur";
 import { AnimatedText } from "../AnimatedText";
 import PlayerControls from "../PlayerControls";
@@ -72,7 +72,7 @@ const FloatingPlayer = () => {
 
         <View style={[styles.trackImage, styles.trackImageShadow]}>
           <Image
-            source={currentTrack.thumbnail ?? unknownTrackImageUri}
+            source={{ uri: currentTrack.thumbnail || unknownTrackImageUrl }}
             style={styles.trackImage}
             resizeMode="cover"
           />

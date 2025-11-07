@@ -18,7 +18,11 @@ import {
 import { THEME } from "src/constants/theme";
 import { MaterialIcons } from "@expo/vector-icons";
 import ScreenContainer from "src/components/ScreenContainer";
-import { coinsImageUri, successImageUri } from "src/constants/images";
+import {
+  coinsImageUri,
+  successImageUri,
+  unknownTrackImageUrl,
+} from "src/constants/images";
 import TrackProgress from "src/components/TrackProgress";
 import { useTranslation } from "react-i18next";
 import { MusicChallenge } from "src/types";
@@ -43,20 +47,14 @@ export default function ProfileScreen() {
         <View style={styles.challengeItem}>
           <View style={styles.challengeHeader}>
             <Image
-              source={item.thumbnail}
+              source={{ uri: item.thumbnail || unknownTrackImageUrl }}
               style={styles.challengeThumbnailImage}
             />
 
-            <View style={{ gap: 4 }}>
-              <Text style={styles.challengeTitle}>{item.title}</Text>
-              <Text style={styles.progressText}>
-                {Math.round(item.progress * item.points) / 100} /{item.points}{" "}
-                points
-              </Text>
-            </View>
+            <Text style={styles.challengeTitle}>{item.title}</Text>
           </View>
 
-          <Text style={styles.progressText}>{Math.round(item.progress)}%</Text>
+          <Text style={styles.progressText}>{Math.round(item.points)}</Text>
         </View>
 
         <TrackProgress progress={item.progress} hideDot height={2} />

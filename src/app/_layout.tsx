@@ -1,6 +1,6 @@
 // Root layout for Expo Router
 import { Stack } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import useSetupTrackPlayer from "src/hooks/useSetupTrackPlayer";
 import { SplashScreen } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -10,8 +10,10 @@ import ChallengeCompletionModal from "src/components/ChallengeCompletionModal";
 import "../i18n/i18n";
 import { StackGroup } from "src/constants/router";
 import { LogBox } from "react-native";
+import TrackPlayer from "react-native-track-player";
 
 if (__DEV__) {
+  // TODO: Remove after interview
   LogBox.ignoreAllLogs(true);
 }
 
@@ -23,6 +25,13 @@ export default function RootLayout() {
   }, []);
 
   useSetupTrackPlayer({ onLoad: handleTrackPlayerLoading });
+
+  useEffect(() => {
+    return () => {
+      // Cleanup audio resources
+      TrackPlayer.reset();
+    };
+  }, []);
 
   return (
     <SafeAreaProvider>

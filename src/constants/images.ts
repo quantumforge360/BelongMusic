@@ -1,17 +1,8 @@
-import { Image } from "react-native";
-const unknownTrackImage = require("assets/images/unknown_track.png");
-const challenge1Image = require("assets/images/challenge1.jpg");
-const challenge2Image = require("assets/images/challenge2.jpg");
-const challenge3Image = require("assets/images/challenge3.jpg");
 const coinsImage = require("assets/images/coins.png");
 const successImage = require("assets/images/success.png");
-const splashImage = require("assets/images/splash.png");
 
-export const unknownTrackImageUri =
-  Image.resolveAssetSource(unknownTrackImage).uri;
-export const challenge1ImageUri = challenge1Image;
-export const challenge2ImageUri = challenge2Image;
-export const challenge3ImageUri = challenge3Image;
 export const coinsImageUri = coinsImage;
-export const splashImageUri = splashImage;
 export const successImageUri = successImage;
+
+export const unknownTrackImageUrl =
+  "https://plus.unsplash.com/premium_photo-1677589330319-e7ab17a5abd0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1035";

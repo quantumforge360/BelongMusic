@@ -1,31 +1,27 @@
 /**
- * PlayerControls Component
+ * PlayerControls Component (Reanimated v2)
  *
- * A reusable component for music player controls that handles various playback
- * actions like play, pause, seek, and skip. Features animated press feedback
- * and supports multiple icon libraries.
+ * A reusable component for music player controls with smooth Reanimated animations.
+ * Handles playback actions (play, pause, seek, skip) and includes native press feedback.
  *
  * Features:
  * - Play/Pause toggle
  * - Next/Previous track navigation
  * - Forward/Backward seeking (10 seconds)
- * - Animated press feedback
- * - Support for multiple icon libraries
+ * - Smooth Reanimated press feedback
  * - Configurable appearance (size, color, background)
- *
- * @example
- * ```tsx
- * <PlayerControls
- *   type={ControlType.PLAY}
- *   size={24}
- *   color="#ffffff"
- *   highlightBackground
- * />
- * ```
+ * - Automatic animation cleanup on unmount
  */
 
-import React, { useRef } from "react";
-import { Animated, Easing, TouchableWithoutFeedback } from "react-native";
+import React, { useEffect } from "react";
+import { TouchableWithoutFeedback } from "react-native";
+import Animated, {
+  Easing,
+  cancelAnimation,
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+} from "react-native-reanimated";
 import { THEME } from "src/constants/theme";
 import {
   AntDesign,
@@ -51,8 +47,7 @@ import { ControlType } from "src/constants/enums";
 import { useMusicPlayer } from "src/hooks/useMusicPlayer";
 
 /**
- * Supported icon libraries for the player controls.
- * Each control can specify which icon library to use via this type.
+ * Supported icon libraries for player controls
  */
 export type IconType =
   | "zocial"
@@ -72,11 +67,7 @@ export type IconType =
   | "fontisto";
 
 /**
- * Maps IconType to the corresponding icon component from @expo/vector-icons.
- * Defaults to Ionicons if no match or if type is 'ionicon'.
- *
- * @param type - The icon library identifier
- * @returns The corresponding icon component
+ * Maps IconType to its corresponding Expo icon component.
  */
 const getIconType = (type: IconType) => {
   switch (type) {
@@ -108,30 +99,27 @@ const getIconType = (type: IconType) => {
       return Feather;
     case "antdesign":
       return AntDesign;
-    case "ionicon":
     default:
       return Ionicons;
   }
 };
 
 /**
- * PlayerControls component handles all music playback control interactions.
- * It provides animated feedback on press and manages different control types
- * (play, pause, seek, skip) with appropriate icons and behaviors.
+ * PlayerControls Component
+ *
+ * Handles playback control actions and provides animated press feedback.
+ * Built with Reanimated for native-performance animations.
  */
-const PlayerControls: React.FC<PlayerControlProps> = (props) => {
-  // Destructure props with defaults
-  const {
-    size = THEME.fonts.sizes.xl,
-    style,
-    onPress,
-    type,
-    color,
-    highlightBackground,
-    disabled,
-  } = props;
-
-  // Get playback controls and state from music player hook
+const PlayerControls: React.FC<PlayerControlProps> = ({
+  size = THEME.fonts.sizes.xl,
+  style,
+  onPress,
+  type,
+  color,
+  highlightBackground,
+  disabled,
+}) => {
+  // Music control functions and state
   const {
     currentTrack,
     isPlaying,
@@ -144,33 +132,22 @@ const PlayerControls: React.FC<PlayerControlProps> = (props) => {
     playPrevious,
   } = useMusicPlayer();
 
-  /**
-   * Toggles between play and pause states.
-   * Only resumes if there's a current track loaded.
-   */
+  /** Shared value for press scale animation */
+  const scale = useSharedValue(1);
+
+  /** Play/pause toggle handler */
   const handlePlayPause = async () => {
-    if (isPlaying) {
-      pause();
-    } else {
-      if (currentTrack) {
-        resume();
-      }
-    }
+    if (isPlaying) pause();
+    else if (currentTrack) resume();
   };
 
-  /**
-   * Calculates current playback progress as a percentage
-   * @returns number between 0-100 representing progress
-   */
+  /** Calculate playback progress percentage */
   const getProgress = () => {
     if (!duration || duration === 0) return 0;
     return (currentPosition / duration) * 100;
   };
 
-  /**
-   * Seeks to a specific percentage of the track duration
-   * @param percentage - Target position as percentage (0-100)
-   */
+  /** Seek to a percentage of track duration */
   const handleSeek = (percentage: number) => {
     if (duration) {
       const newPosition = (percentage / 100) * duration;
@@ -178,22 +155,13 @@ const PlayerControls: React.FC<PlayerControlProps> = (props) => {
     }
   };
 
-  /**
-   * Seeks forward 10 seconds, capped at track duration
-   */
+  /** Seek forward/backward by 10s */
   const handleSeekForward = () =>
-    handleSeek(Math.max(0, getProgress() + (10 / duration) * 100));
-
-  /**
-   * Seeks backward 10 seconds, capped at 0
-   */
+    handleSeek(Math.min(100, getProgress() + (10 / duration) * 100));
   const handleSeekBackward = () =>
     handleSeek(Math.max(0, getProgress() - (10 / duration) * 100));
 
-  /**
-   * Maps control types to their corresponding icon and handler configurations
-   * @returns Object containing icon type, name, and associated press handler
-   */
+  /** Map control type to icon + behavior */
   const getPlayerIconDetails = (): {
     type: IconType;
     name: string;
@@ -206,95 +174,85 @@ const PlayerControls: React.FC<PlayerControlProps> = (props) => {
           name: "play-skip-forward",
           onPress: playNext,
         };
-
       case ControlType.PLAY_PREVIOUS:
         return {
           type: "ionicon",
           name: "play-skip-back",
           onPress: playPrevious,
         };
-
       case ControlType.PLAY:
         return { type: "ionicon", name: "play", onPress: handlePlayPause };
-
       case ControlType.PAUSE:
         return { type: "ionicon", name: "pause", onPress: handlePlayPause };
-
       case ControlType.SEEK_FORWARD:
         return {
           type: "material",
           name: "forward-10",
           onPress: handleSeekForward,
         };
-
       case ControlType.SEEK_BACKWARD:
         return {
           type: "material",
           name: "replay-10",
           onPress: handleSeekBackward,
         };
+      default:
+        return { type: "ionicon", name: "play", onPress: handlePlayPause };
     }
   };
 
-  // Get icon configuration based on control type
   const iconDetails = getPlayerIconDetails();
-
-  // Get the appropriate icon component for the selected type
   const IconComponent = getIconType(iconDetails.type);
 
-  // Animation value for press feedback
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-
-  /**
-   * Handles press-in animation
-   * Scales up the button slightly for visual feedback
-   * Uses different scale values for highlighted and normal backgrounds
-   */
+  /** Press animation handlers */
   const handlePressIn = () => {
-    Animated.timing(scaleAnim, {
-      toValue: highlightBackground ? 1.07 : 1.15,
+    scale.value = withTiming(highlightBackground ? 1.07 : 1.15, {
       duration: 120,
       easing: Easing.out(Easing.ease),
-      useNativeDriver: true,
-    }).start();
+    });
   };
 
-  /**
-   * Handles press-out animation
-   * Returns the button to its original size
-   */
   const handlePressOut = () => {
-    Animated.timing(scaleAnim, {
-      toValue: 1,
+    scale.value = withTiming(1, {
       duration: 120,
       easing: Easing.in(Easing.ease),
-      useNativeDriver: true,
-    }).start();
+    });
   };
 
-  // Calculate size for highlighted background (1.8x larger than icon)
-  const highlightedBackgroundSize = size * 1.8;
+  /** Cleanup: cancel any running animations on unmount */
+  useEffect(() => {
+    return () => {
+      cancelAnimation(scale);
+    };
+  }, []);
+
+  /** Animated style for press feedback */
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  /** Highlighted background sizing */
+  const highlightedSize = size * 1.8;
 
   return (
     <TouchableWithoutFeedback
       disabled={disabled}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      onPress={onPress ?? iconDetails.onPress} // Use custom onPress if provided, else use default handler
+      onPress={onPress ?? iconDetails.onPress}
     >
       <Animated.View
         style={[
-          // Base styles with scale animation
-          { height: size, transform: [{ scale: scaleAnim }] },
-          // Conditional highlight background
+          { height: size },
+          animatedStyle,
           highlightBackground && {
             ...styles.hightlightBackground,
-            height: highlightedBackgroundSize,
-            width: highlightedBackgroundSize,
-            borderRadius: highlightedBackgroundSize / 2,
+            height: highlightedSize,
+            width: highlightedSize,
+            borderRadius: highlightedSize / 2,
           },
           defaultStyles.centered,
-          style, // Allow custom style overrides
+          style,
         ]}
       >
         <IconComponent

@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, TouchableOpacity, Image } from "react-native";
-import { unknownTrackImageUri } from "src/constants/images";
+import { unknownTrackImageUrl } from "src/constants/images";
 import { THEME } from "src/constants/theme";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { LoaderKitView } from "react-native-loader-kit";
@@ -42,7 +42,9 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
       <View style={styles.header}>
         <View style={defaultStyles.centered}>
           <Image
-            source={challenge.thumbnail ?? unknownTrackImageUri}
+            source={{
+              uri: challenge.thumbnail || unknownTrackImageUrl,
+            }} //{}
             style={styles.trackImage}
             resizeMode="cover"
           />

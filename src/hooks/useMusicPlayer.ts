@@ -136,14 +136,15 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
 
           // Award points for completion
           addPoints(currentTrack.points);
+
+          // Show completion animation and auto-advance to next track
+          if (!showCompletionAnimation) {
+            setPointsEarned(currentTrack.points);
+            setShowCompletionAnimation(true);
+          }
         }
 
-        // Show completion animation and auto-advance to next track
-        if (!showCompletionAnimation) {
-          setPointsEarned(currentTrack.points);
-          setShowCompletionAnimation(true);
-          playNext();
-        }
+        playNext();
       }
     }
   }, [
@@ -341,6 +342,8 @@ export const useMusicPlayer = (): UseMusicPlayerReturn => {
 
             // Tell track player to skip to new position
             await TrackPlayer.skip(newIndex, 0);
+
+            await TrackPlayer.play();
           }
         }
       } catch (err) {

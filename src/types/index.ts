@@ -11,7 +11,7 @@ export interface MusicChallenge {
   artist: string;
   duration: number; // in seconds
   points: number;
-  thumbnail: ImageSourcePropType;
+  thumbnail: string;
   audioUrl: string;
   imageUrl?: string;
   description: string;

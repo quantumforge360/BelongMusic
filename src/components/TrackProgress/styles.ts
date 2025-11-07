@@ -3,10 +3,12 @@ import { THEME } from "src/constants/theme";
 
 export const styles = StyleSheet.create({
   progressContainer: {
-    marginBottom: THEME.spacing.md,
+    width: "100%",
+    justifyContent: "center",
+    height: THEME.fonts.sizes.mini / 2,
   },
   progressTrack: {
-    height: THEME.fonts.sizes.mini,
+    width: "100%",
     backgroundColor: THEME.colors.glass,
     borderRadius: THEME.fonts.sizes.mini / 2,
     overflow: "hidden",
@@ -21,8 +23,5 @@ export const styles = StyleSheet.create({
     width: THEME.fonts.sizes.sm,
     height: THEME.fonts.sizes.sm,
     borderRadius: THEME.fonts.sizes.sm / 2,
-    shadowColor: "#000",
-    shadowOpacity: 0.3,
-    shadowRadius: 3,
   },
 });

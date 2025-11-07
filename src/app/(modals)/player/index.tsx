@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { screenHeight, screenWidth, THEME } from "../../../constants/theme";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { coinsImageUri } from "src/constants/images";
+import { coinsImageUri, unknownTrackImageUrl } from "src/constants/images";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import TrackProgress from "src/components/TrackProgress";
@@ -106,7 +106,9 @@ const PlayerModal: React.FC = () => {
     <>
       <View style={[styles.container]}>
         <ImageBackground
-          source={currentTrack.thumbnail}
+          source={{
+            uri: currentTrack.thumbnail || unknownTrackImageUrl,
+          }}
           style={{
             height: screenHeight,
             width: screenWidth,
@@ -181,7 +183,7 @@ const PlayerModal: React.FC = () => {
 
             <View style={styles.controlsSection}>
               <View style={styles.controlsCard}>
-                <View>
+                <View style={styles.progressTimeSection}>
                   <TrackProgress progress={getProgress()} />
                   {/* Time Display */}
                   <View style={styles.timeContainer}>
@@ -331,6 +333,9 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.glass,
     borderRadius: THEME.borderRadius.xs,
     overflow: "hidden",
+  },
+  progressTimeSection: {
+    gap: THEME.spacing.sm,
   },
   progressFill: {
     height: "100%",
